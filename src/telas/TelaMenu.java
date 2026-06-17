@@ -1,12 +1,41 @@
 package src.telas;
 
-import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
+import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+public class TelaMenu extends ApplicationAdapter {
+    private SpriteBatch batch;
+    private Texture imagemMessage;
+    private float deslocamentoY = 0;
+    private int direcao = 1;
+    private float velocidade = 40;
 
-public class TelaMenu {
+    public TelaMenu(SpriteBatch batch) {
+        this.batch = batch;
+        this.imagemMessage = new Texture(Gdx.files.internal("assets/sprites/message.png"));
+    }
 
-    public static void main(String[] args) {
-        new LwjglApplication(new TelaFundo(), "Flappy Bird", 1500, 900, false);
-		System.setProperty("org.lwjgl.opengl.Display.allowSoftwareOpenGL", "true");
+    protected void desenhar() {
+        float larguraTela = Gdx.graphics.getWidth();
+        float alturaTela = Gdx.graphics.getHeight();
+
+        // Atualiza o deslocamento vertical da imagem
+        deslocamentoY += direcao * velocidade * Gdx.graphics.getDeltaTime();
+        if (deslocamentoY >= 20) {
+            direcao = -1;
+        }
+
+        if (deslocamentoY <= -20) {
+            direcao = 1;
+        }
+        batch.draw(imagemMessage, 0, deslocamentoY, larguraTela, alturaTela);
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        imagemMessage.dispose(); 
     }
 }

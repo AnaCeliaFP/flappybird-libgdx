@@ -12,6 +12,9 @@ public class TelaFundo extends ApplicationAdapter {
     private Texture imagemChao;
     private float xChao, xFundo, velocidade = 200;
 
+    private TelaMenu telaMenu;
+
+    //cria a tela de fundo e seus adicionais
     @Override
     public void create() {
         batch = new SpriteBatch();
@@ -19,8 +22,10 @@ public class TelaFundo extends ApplicationAdapter {
         imagemChao = new Texture(Gdx.files.internal("assets/sprites/base.png"));
         xChao = 0;
         xFundo = 0;
+        telaMenu = new TelaMenu(batch);
     }
 
+    //renderiza a tela de fundo e seus adicionais
     @Override
     public void render() {
         Gdx.gl.glClearColor(1, 0, 0, 1);
@@ -30,7 +35,8 @@ public class TelaFundo extends ApplicationAdapter {
         xFundo -= velocidade * Gdx.graphics.getDeltaTime();
         float larguraTela = Gdx.graphics.getWidth();
 
-        if (xChao <= -larguraTela) {
+        // Verifica se o chão e o fundo sairam completamente da tela   
+        if (xChao <= -larguraTela) { 
             xChao = 0;
         }
 
@@ -38,6 +44,7 @@ public class TelaFundo extends ApplicationAdapter {
             xFundo = 0;
         }
         desenhar();
+        
     }
 
     private void desenhar() {
@@ -49,6 +56,7 @@ public class TelaFundo extends ApplicationAdapter {
         batch.draw(imagemFundo, xFundo + larguraTela, 0, larguraTela, alturaTela);
         batch.draw(imagemChao, xChao, 0, larguraTela, alturaTela);
         batch.draw(imagemChao, xChao + larguraTela, 0, larguraTela, alturaTela);        
+        telaMenu.desenhar();
         batch.end();
     }
     @Override
@@ -56,5 +64,6 @@ public class TelaFundo extends ApplicationAdapter {
         batch.dispose();
         imagemFundo.dispose(); 
         imagemChao.dispose();
+        telaMenu.dispose();
     }
 }
