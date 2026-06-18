@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
 public class Entidade {
-
     protected Texture imagem; //Guarda a imagem
     protected Rectangle rectangle; //x, y, largura e altura
 
@@ -36,5 +35,4 @@ public class Entidade {
     public void dispose() {
         imagem.dispose();
     }
-    
 }
