@@ -1,4 +1,4 @@
-package src.telas;
+package telas;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
@@ -11,6 +11,7 @@ public class TelaMenu extends ApplicationAdapter {
     private float deslocamentoY = 0;
     private int direcao = 1;
     private float velocidade = 40;
+    private boolean comecouJogo = false;
 
     public TelaMenu(SpriteBatch batch) {
         this.batch = batch;
@@ -30,7 +31,16 @@ public class TelaMenu extends ApplicationAdapter {
         if (deslocamentoY <= -20) {
             direcao = 1;
         }
-        batch.draw(imagemMessage, 0, deslocamentoY, larguraTela, alturaTela);
+
+        //verifica se o jogo começou para desenhar a mensagem de início
+        if(Gdx.input.justTouched()) {
+            comecouJogo = true;
+        }
+
+        if(comecouJogo == false) {
+            batch.draw(imagemMessage, 0, deslocamentoY, larguraTela, alturaTela);
+        }
+        
     }
 
     @Override

@@ -1,4 +1,4 @@
-package src.telas;
+package telas;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
@@ -13,6 +13,7 @@ public class TelaFundo extends ApplicationAdapter {
     private float xChao, xFundo, velocidade = 200;
 
     private TelaMenu telaMenu;
+    private TelaGameOver telaGameOver;
 
     //cria a tela de fundo e seus adicionais
     @Override
@@ -23,6 +24,7 @@ public class TelaFundo extends ApplicationAdapter {
         xChao = 0;
         xFundo = 0;
         telaMenu = new TelaMenu(batch);
+        telaGameOver = new TelaGameOver(batch);
     }
 
     //renderiza a tela de fundo e seus adicionais
@@ -57,13 +59,23 @@ public class TelaFundo extends ApplicationAdapter {
         batch.draw(imagemChao, xChao, 0, larguraTela, alturaTela);
         batch.draw(imagemChao, xChao + larguraTela, 0, larguraTela, alturaTela);        
         telaMenu.desenhar();
+        telaGameOver.desenhar();
         batch.end();
     }
+
+    //verifica se o jogo terminou para desenhar a tela de game over
+    public void verificaJogoTerminou(boolean terminou) {
+        if (terminou) {
+            telaGameOver.jogoTerminou();
+        }
+    }
+
     @Override
     public void dispose() {
         batch.dispose();
         imagemFundo.dispose(); 
         imagemChao.dispose();
         telaMenu.dispose();
+        telaGameOver.dispose();
     }
 }
