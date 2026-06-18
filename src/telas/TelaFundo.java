@@ -18,8 +18,8 @@ public class TelaFundo extends ApplicationAdapter {
     @Override
     public void create() {
         batch = new SpriteBatch();
-        imagemFundo = new Texture(Gdx.files.internal("assets/sprites/background-day.png"));
-        imagemChao = new Texture(Gdx.files.internal("assets/sprites/base.png"));
+        imagemFundo = new Texture(Gdx.files.internal("background-day.png"));
+        imagemChao = new Texture(Gdx.files.internal("base.png"));
         xChao = 0;
         xFundo = 0;
         telaMenu = new TelaMenu(batch);

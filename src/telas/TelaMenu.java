@@ -14,7 +14,7 @@ public class TelaMenu extends ApplicationAdapter {
 
     public TelaMenu(SpriteBatch batch) {
         this.batch = batch;
-        this.imagemMessage = new Texture(Gdx.files.internal("assets/sprites/message.png"));
+        this.imagemMessage = new Texture(Gdx.files.internal("message.png"));
     }
 
     protected void desenhar() {
@@ -35,7 +35,7 @@ public class TelaMenu extends ApplicationAdapter {
 
     @Override
     public void dispose() {
-        batch.dispose();
+        // batch.dispose() - gerenciado pelo TelaFundo;
         imagemMessage.dispose(); 
     }
 }
