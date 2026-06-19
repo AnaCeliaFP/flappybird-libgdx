@@ -7,11 +7,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 public class Passaro extends Entidade {
 
     private float velocidadeY = 0;
-    private final float GRAVIDADE = -800f;
-    private final float FORCA_PULO = 400f;
+    private float GRAVIDADE = -800f;
+    private float FORCA_PULO = 400f;
 
     public Passaro(float x, float y) {
-        super("base.png", x, y, 60, 45);
+        super("assets/sprites/Passaro.png", x, y, 60, 45);
     }
 
     public void update() {
@@ -22,7 +22,7 @@ public class Passaro extends Entidade {
         rectangle.y += velocidadeY * delta;
 
         // Pula com espaço ou clique
-        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) || Gdx.input.justTouched()) {
+        if (Gdx.input.isKeyPressed(Input.Keys.SPACE) || Gdx.input.justTouched()) {
             velocidadeY = FORCA_PULO;
         }
 

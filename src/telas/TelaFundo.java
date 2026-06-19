@@ -6,6 +6,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+//import entidades.*;
+
 public class TelaFundo extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture imagemFundo;
@@ -14,17 +16,19 @@ public class TelaFundo extends ApplicationAdapter {
 
     private TelaMenu telaMenu;
     private TelaGameOver telaGameOver;
+    //private Passaro passaro;
 
     //cria a tela de fundo e seus adicionais
     @Override
     public void create() {
         batch = new SpriteBatch();
-        imagemFundo = new Texture(Gdx.files.internal("background-day.png"));
-        imagemChao = new Texture(Gdx.files.internal("base.png"));
+        imagemFundo = new Texture(Gdx.files.internal("assets/sprites/background-day.png"));
+        imagemChao = new Texture(Gdx.files.internal("assets/sprites/base.png"));
         xChao = 0;
         xFundo = 0;
         telaMenu = new TelaMenu(batch);
         telaGameOver = new TelaGameOver(batch);
+        //passaro = new Passaro(100, 300);
     }
 
     //renderiza a tela de fundo e seus adicionais
@@ -45,6 +49,8 @@ public class TelaFundo extends ApplicationAdapter {
         if (xFundo <= -larguraTela) {
             xFundo = 0;
         }
+
+        //passaro.update();
         desenhar();
         
     }
@@ -59,6 +65,7 @@ public class TelaFundo extends ApplicationAdapter {
         batch.draw(imagemChao, xChao, 0, larguraTela, alturaTela);
         batch.draw(imagemChao, xChao + larguraTela, 0, larguraTela, alturaTela);        
         telaMenu.desenhar();
+        //passaro.draw(batch);
         telaGameOver.desenhar();
         batch.end();
     }
