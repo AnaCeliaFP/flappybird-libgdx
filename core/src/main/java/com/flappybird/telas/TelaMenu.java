@@ -1,4 +1,4 @@
-package telas;
+package com.flappybird.telas;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
@@ -15,7 +15,7 @@ public class TelaMenu extends ApplicationAdapter {
 
     public TelaMenu(SpriteBatch batch) {
         this.batch = batch;
-        this.imagemMessage = new Texture(Gdx.files.internal("assets/sprites/message.png"));
+        this.imagemMessage = new Texture(Gdx.files.internal("sprites/message.png"));
     }
 
     protected void desenhar() {

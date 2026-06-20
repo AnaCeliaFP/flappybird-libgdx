@@ -1,4 +1,4 @@
-package entidades;
+package com.flappybird.entidades;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -21,7 +21,7 @@ public class Entidade {
     }
 
     public void draw(SpriteBatch batch) {
-            batch.draw(imagem, rectangle.x, rectangle.y, rectangle.width, rectangle.height);      
+        batch.draw(imagem, rectangle.x, rectangle.y, rectangle.width, rectangle.height);      
     } 
 
     public boolean colidiuCom(Entidade outra) {

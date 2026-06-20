@@ -1,4 +1,4 @@
-package telas;
+package com.flappybird.telas;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
@@ -12,7 +12,7 @@ public class TelaGameOver extends ApplicationAdapter{
 
     public TelaGameOver(SpriteBatch batch) {
         this.batch = batch;
-        this.imagemGameOver = new Texture(Gdx.files.internal("assets/sprites/gameover.png"));
+        this.imagemGameOver = new Texture(Gdx.files.internal("sprites/gameover.png"));
     }
 
     protected void desenhar() {
