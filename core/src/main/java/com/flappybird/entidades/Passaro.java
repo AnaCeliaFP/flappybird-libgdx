@@ -21,7 +21,7 @@ public class Passaro extends Entidade {
         rectangle.y += velocidadeY * delta;
 
         // Pula com espaço ou clique
-        if (Gdx.input.isKeyPressed(Input.Keys.SPACE) || Gdx.input.justTouched()) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) || Gdx.input.justTouched()) {
             velocidadeY = FORCA_PULO;
         }
 

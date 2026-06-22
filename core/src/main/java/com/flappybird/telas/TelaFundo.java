@@ -17,6 +17,7 @@ public class TelaFundo extends ApplicationAdapter {
     private TelaGameOver telaGameOver;
     private Passaro passaro;
     private Chao chao;
+    private boolean jogoAcabou = false;
 
     // cria a tela de fundo e seus adicionais
     @Override
@@ -24,11 +25,10 @@ public class TelaFundo extends ApplicationAdapter {
         this.batch = new SpriteBatch();
         this.imagemFundo = new Texture(Gdx.files.internal("sprites/background-day.png"));
         this.xFundo = 0;
-        chao = new Chao("sprites/base.png", 0, Gdx.graphics.getWidth(), 450,200);
+        chao = new Chao("sprites/base.png", 0, Gdx.graphics.getWidth(), 100,200);
         this.telaMenu = new TelaMenu(batch);
         this.telaGameOver = new TelaGameOver(batch);
-        //this.passaro = new Passaro(560, 260);
-        this.passaro = null;
+        this.passaro = new Passaro(600, 350);
     }
 
     // renderiza a tela de fundo e seus adicionais
@@ -39,18 +39,25 @@ public class TelaFundo extends ApplicationAdapter {
 
         verificaImagemFundo();
 
-        if (telaMenu.jogoComecou()) {
 
-            if (passaro == null) {
-                passaro = new Passaro(560, 260);
-            }
-
+        if (telaMenu.jogoComecou() && !jogoAcabou) {
             passaro.update();
             chao.atualizar(Gdx.graphics.getDeltaTime());
-        }
+        
 
-        desenhar();
+        //verifica a colisão com o chão
+        if (chao.colidiuCom(passaro)){
+            jogoAcabou = true;
+            telaGameOver.jogoTerminou();
+        }
     }
+
+    if (jogoAcabou && telaGameOver.deveReiniciar()){
+        reiniciarJogo();
+    }
+
+    desenhar();
+}
 
     // Cria o efeito de movimento do chão e do fundo
     private void verificaImagemFundo() {
@@ -82,6 +89,12 @@ public class TelaFundo extends ApplicationAdapter {
         batch.end();
     }
 
+    private void reiniciarJogo() {
+        jogoAcabou = false;
+        telaGameOver.resetar();
+        passaro = new Passaro(600, 350);
+    }
+    
     @Override
     public void dispose() {
         this.batch.dispose();

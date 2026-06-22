@@ -35,4 +35,8 @@ public class Entidade {
     public void dispose() {
         imagem.dispose();
     }
+
+    public float getX() {
+        return rectangle.x;
+    }
 }

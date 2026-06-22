@@ -1,4 +1,4 @@
-package entidades;
+package com.flappybird.entidades;
 
 public class Cano extends Entidade {
 
