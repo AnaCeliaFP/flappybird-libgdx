@@ -27,7 +27,8 @@ public class TelaFundo extends ApplicationAdapter {
         chao = new Chao("sprites/base.png", 0, Gdx.graphics.getWidth(), 450,200);
         this.telaMenu = new TelaMenu(batch);
         this.telaGameOver = new TelaGameOver(batch);
-        this.passaro = new Passaro(600, 260);
+        //this.passaro = new Passaro(560, 260);
+        this.passaro = null;
     }
 
     // renderiza a tela de fundo e seus adicionais
@@ -39,6 +40,11 @@ public class TelaFundo extends ApplicationAdapter {
         verificaImagemFundo();
 
         if (telaMenu.jogoComecou()) {
+
+            if (passaro == null) {
+                passaro = new Passaro(560, 260);
+            }
+
             passaro.update();
             chao.atualizar(Gdx.graphics.getDeltaTime());
         }
@@ -67,7 +73,11 @@ public class TelaFundo extends ApplicationAdapter {
         chao.draw(batch);
 
         telaMenu.desenhar();
-        passaro.draw(batch);
+
+        if(passaro != null){
+            passaro.draw(batch);
+        }
+
         telaGameOver.desenhar();
         batch.end();
     }

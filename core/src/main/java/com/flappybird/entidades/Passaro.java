@@ -10,7 +10,7 @@ public class Passaro extends Entidade {
     private float FORCA_PULO = 400f;
 
     public Passaro(float x, float y) {
-        super("sprites/Passaro.png", x, y, 160, 120);
+        super("sprites/Passaro.png", x, y, 160, 160);
     }
 
     public void update() {
