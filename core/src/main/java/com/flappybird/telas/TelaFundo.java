@@ -31,7 +31,7 @@ public class TelaFundo extends ApplicationAdapter {
         chao = new Chao("sprites/base.png", 0, Gdx.graphics.getWidth(), 100,200);
         this.telaMenu = new TelaMenu(batch);
         this.telaGameOver = new TelaGameOver(batch);
-        this.passaro = new Passaro(600, 350);
+        this.passaro = null;
         musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("musica_fundo.mp3"));
         musicaFundo.setLooping(true);
         musicaFundo.play();
@@ -48,6 +48,11 @@ public class TelaFundo extends ApplicationAdapter {
 
 
         if (telaMenu.jogoComecou() && !jogoAcabou) {
+
+            if (passaro == null) {
+                passaro = new Passaro(560, 260);
+            }
+            
             passaro.pular();
             chao.atualizar(Gdx.graphics.getDeltaTime());
         
@@ -100,7 +105,7 @@ public class TelaFundo extends ApplicationAdapter {
     private void reiniciarJogo() {
         jogoAcabou = false;
         telaGameOver.resetar();
-        passaro = new Passaro(600, 350);
+        passaro = null;
         musicaFundo.play();
     }
     

@@ -13,7 +13,7 @@ public class Passaro extends Entidade {
     private Sound somPulo;
 
     public Passaro(float x, float y) {
-        super("sprites/Passaro.png", x, y, 160, 160);
+        super("sprites/Passaro.png", x, y, 120, 120);
         somPulo = Gdx.audio.newSound(Gdx.files.internal("pulo.mp3"));
     }
 
