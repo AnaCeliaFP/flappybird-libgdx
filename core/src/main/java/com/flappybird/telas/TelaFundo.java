@@ -2,6 +2,7 @@ package com.flappybird.telas;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -19,6 +20,8 @@ public class TelaFundo extends ApplicationAdapter {
     private Chao chao;
     private boolean jogoAcabou = false;
 
+    private Music musicaFundo;
+
     // cria a tela de fundo e seus adicionais
     @Override
     public void create() {
@@ -29,6 +32,10 @@ public class TelaFundo extends ApplicationAdapter {
         this.telaMenu = new TelaMenu(batch);
         this.telaGameOver = new TelaGameOver(batch);
         this.passaro = new Passaro(600, 350);
+        musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("musica_fundo.mp3"));
+        musicaFundo.setLooping(true);
+        musicaFundo.play();
+
     }
 
     // renderiza a tela de fundo e seus adicionais
@@ -41,7 +48,7 @@ public class TelaFundo extends ApplicationAdapter {
 
 
         if (telaMenu.jogoComecou() && !jogoAcabou) {
-            passaro.update();
+            passaro.pular();
             chao.atualizar(Gdx.graphics.getDeltaTime());
         
 
@@ -49,6 +56,7 @@ public class TelaFundo extends ApplicationAdapter {
         if (chao.colidiuCom(passaro)){
             jogoAcabou = true;
             telaGameOver.jogoTerminou();
+            musicaFundo.stop();
         }
     }
 
@@ -93,6 +101,7 @@ public class TelaFundo extends ApplicationAdapter {
         jogoAcabou = false;
         telaGameOver.resetar();
         passaro = new Passaro(600, 350);
+        musicaFundo.play();
     }
     
     @Override
@@ -102,5 +111,6 @@ public class TelaFundo extends ApplicationAdapter {
         this.chao.dispose();
         this.telaMenu.dispose();
         this.telaGameOver.dispose();
+        this.musicaFundo.dispose();
     }
 }
