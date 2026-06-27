@@ -6,6 +6,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.flappybird.acoes.ColisoesAcao;
 import com.flappybird.entidades.Chao;
 import com.flappybird.entidades.Passaro;
 
@@ -19,7 +20,7 @@ public class TelaFundo extends ApplicationAdapter {
     private Passaro passaro;
     private Chao chao;
     private boolean jogoAcabou = false;
-
+    private ColisoesAcao colisoesAcao;
     private Music musicaFundo;
 
     // cria a tela de fundo e seus adicionais
@@ -28,9 +29,10 @@ public class TelaFundo extends ApplicationAdapter {
         this.batch = new SpriteBatch();
         this.imagemFundo = new Texture(Gdx.files.internal("sprites/background-day.png"));
         this.xFundo = 0;
-        chao = new Chao("sprites/base.png", 0, Gdx.graphics.getWidth(), 100,200);
+        chao = new Chao("sprites/base.png", 0, Gdx.graphics.getWidth(), 400,200);
         this.telaMenu = new TelaMenu(batch);
         this.telaGameOver = new TelaGameOver(batch);
+        colisoesAcao = new ColisoesAcao();
         this.passaro = null;
         musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("musica_fundo.mp3"));
         musicaFundo.setLooping(true);
@@ -46,7 +48,6 @@ public class TelaFundo extends ApplicationAdapter {
 
         verificaImagemFundo();
 
-
         if (telaMenu.jogoComecou() && !jogoAcabou) {
 
             if (passaro == null) {
@@ -57,20 +58,20 @@ public class TelaFundo extends ApplicationAdapter {
             chao.atualizar(Gdx.graphics.getDeltaTime());
         
 
-        //verifica a colisão com o chão
-        if (chao.colidiuCom(passaro)){
-            jogoAcabou = true;
-            telaGameOver.jogoTerminou();
-            musicaFundo.stop();
+            //verifica a colisão com o chão
+            if (colisoesAcao.colidiuComChao(passaro, chao)) {
+                jogoAcabou = true;
+                telaGameOver.jogoTerminou();
+                musicaFundo.stop();
+            }
         }
-    }
 
-    if (jogoAcabou && telaGameOver.deveReiniciar()){
-        reiniciarJogo();
-    }
+        if (jogoAcabou && telaGameOver.deveReiniciar()){
+            reiniciarJogo();
+        }
 
-    desenhar();
-}
+        desenhar();
+    }
 
     // Cria o efeito de movimento do chão e do fundo
     private void verificaImagemFundo() {
@@ -108,7 +109,7 @@ public class TelaFundo extends ApplicationAdapter {
         passaro = null;
         musicaFundo.play();
     }
-    
+
     @Override
     public void dispose() {
         this.batch.dispose();

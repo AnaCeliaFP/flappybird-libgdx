@@ -21,25 +21,34 @@ public class Chao {
 
         chao1 = new Entidade(imagem, 0, y, largura, altura);
         chao2 = new Entidade(imagem, telaLargura, y, largura, altura);
+
+        chao1.definirHitboxColisao(0, 0, largura, 60);
+        chao2.definirHitboxColisao(0, 0, largura, 60);
     }
 
     public void atualizar(float deltaTime) {
 
         float movimento = velocidade * deltaTime;
 
-        chao1.getRectangle().x -= movimento;
-        chao2.getRectangle().x -= movimento;
+        chao1.mover(-movimento, 0);
+        chao2.mover(-movimento, 0);
 
         float larguraTela = Gdx.graphics.getWidth();
 
-        // se saiu totalmente da tela, reposiciona no final da outra
         if (chao1.getX() <= -larguraTela) {
-            chao1.getRectangle().x = chao2.getX() + larguraTela;
+            chao1.setPosicao(
+                chao2.getX() + larguraTela,
+                chao1.getY()
+            );
         }
 
         if (chao2.getX() <= -larguraTela) {
-            chao2.getRectangle().x = chao1.getX() + larguraTela;
+            chao2.setPosicao(
+                chao1.getX() + larguraTela,
+                chao2.getY()
+            );
         }
+
     }
 
     public void draw(SpriteBatch batch) {

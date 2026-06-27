@@ -14,6 +14,11 @@ public class Passaro extends Entidade {
 
     public Passaro(float x, float y) {
         super("sprites/Passaro.png", x, y, 120, 120);
+
+        definirHitboxColisao(
+            23, 33, 65, 46
+        );
+
         somPulo = Gdx.audio.newSound(Gdx.files.internal("pulo.mp3"));
     }
 
@@ -22,7 +27,7 @@ public class Passaro extends Entidade {
 
         // Aplica gravidade
         velocidadeY += gravidade * delta;
-        rectangle.y += velocidadeY * delta;
+        mover(0, velocidadeY * delta);
 
         // Pula com espaço ou clique
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) || Gdx.input.justTouched()) {
@@ -31,8 +36,8 @@ public class Passaro extends Entidade {
         }
 
         // Não deixa cair fora da tela
-        if (rectangle.y < 0) {
-            rectangle.y = 0;
+        if (getY() < 0) {
+            setPosicao(getX(), 0);
             velocidadeY = 0;
         }
     }
