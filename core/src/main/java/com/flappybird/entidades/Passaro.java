@@ -12,6 +12,9 @@ public class Passaro extends Entidade {
     
     private Sound somPulo;
 
+    private float distanciaHitboxBase = 33;
+    private float alturaHitbox = 46;
+
     public Passaro(float x, float y) {
         super("sprites/Passaro.png", x, y, 120, 120);
 
@@ -40,11 +43,21 @@ public class Passaro extends Entidade {
             setPosicao(getX(), 0);
             velocidadeY = 0;
         }
+
+        // Não deixa subir fora da tela
+        float topoY = distanciaHitboxBase + alturaHitbox;
+        float alturaTela = Gdx.graphics.getHeight();
+        float posicaoMaximaY = alturaTela - topoY;
+
+        if (getY() > posicaoMaximaY) {
+            setPosicao(getX(), posicaoMaximaY);
+            velocidadeY = 0;
+        }
     }
 
     @Override
-        public void dispose() {
-            super.dispose();
-            somPulo.dispose();
-        }
+    public void dispose() {
+        super.dispose();
+        somPulo.dispose();
+    }
 }
