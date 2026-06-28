@@ -41,7 +41,7 @@ public class Passaro extends Entidade {
             velocidadeY = 0;
         }
 
-        // Não deixa subir fora da tela
+         // Não deixa subir fora da tela
         float topoY = distanciaHitboxBase + alturaHitbox;
         float alturaTela = Gdx.graphics.getHeight();
         float posicaoMaximaY = alturaTela - topoY;

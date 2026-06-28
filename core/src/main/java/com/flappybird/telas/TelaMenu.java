@@ -18,7 +18,7 @@ public class TelaMenu {
         this.imagemMessage = new Texture(Gdx.files.internal("sprites/message.png"));
     }
 
-    public void desenhar() {
+    public void draw(SpriteBatch batch) {
         float larguraTela = Gdx.graphics.getWidth();
         float alturaTela = Gdx.graphics.getHeight();
 

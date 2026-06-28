@@ -49,7 +49,8 @@ public class FlappyBird extends ApplicationAdapter {
         entidades = new ArrayList<>();
     }
 
-    public void iniciar(){
+    //roda as principais funçoes do jgo
+    public void seIniciado(){
         if (telaMenu.jogoComecou() && !jogoAcabou) {
             boolean existePassaro = false;
             for (Entidade entidade : entidades) {
@@ -87,8 +88,8 @@ public class FlappyBird extends ApplicationAdapter {
         for (Entidade entidade : entidades) {
             entidade.draw(batch);
         }
-        telaMenu.desenhar();
-        telaGameOver.desenhar();
+        telaMenu.draw(batch);
+        telaGameOver.draw(batch);
         pontuacao.draw(batch, telaMenu.jogoComecou(), !jogoAcabou);
         chao.draw(batch);
 
@@ -100,8 +101,8 @@ public class FlappyBird extends ApplicationAdapter {
         Gdx.gl.glClearColor(1, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        telaFundo.atualizar();
-        iniciar();
+        telaFundo.atualizar(pontuacao.getPontos());
+        seIniciado();
         draw();
 
         if (jogoAcabou && telaGameOver.deveReiniciar()) {
@@ -109,6 +110,7 @@ public class FlappyBird extends ApplicationAdapter {
         }
     }
 
+    //reinicia os valores apos o gameOver;
     private void reiniciarJogo() {
         jogoAcabou = false;
         telaGameOver.resetar();

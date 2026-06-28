@@ -25,35 +25,34 @@ public class TelaGameOver{
 
         somGameOver = Gdx.audio.newSound(Gdx.files.internal("audio/gameover.mp3"));
 
-        float largura = larguraTela * 0.18f;
-        float altura = alturaTela * 0.10f;
-        float x = larguraTela * 0.41f;
-        float y = alturaTela * 0.13f;
+        float largura = larguraTela * 0.10f;
+        float altura = alturaTela * 0.12f;
+        float x = larguraTela * 0.45f;
+        float y = alturaTela * 0.19f;
 
         botaoPlay = new Rectangle(x, y, largura, altura);
     }
 
-    public void desenhar() {
+    public void draw(SpriteBatch batch) {
         float larguraTela = Gdx.graphics.getWidth();
         float alturaTela = Gdx.graphics.getHeight();
 
-    if (terminouJogo) {
-        batch.draw(imagemGameOver, 0, 0, larguraTela, alturaTela);
+        if (terminouJogo) {
+            batch.draw(imagemGameOver, 0, 0, larguraTela, alturaTela);
+            boolean jogadorClicou = Gdx.input.justTouched();
 
-        boolean jogadorClicou = Gdx.input.justTouched();
+            if (jogadorClicou) {
+                float posicaoCliqueX = Gdx.input.getX();
+                float posicaoCliqueY = alturaTela - Gdx.input.getY();
 
-        if (jogadorClicou) {
-            float posicaoCliqueX = Gdx.input.getX();
-            float posicaoCliqueY = alturaTela - Gdx.input.getY();
+                boolean clicouNoBotao = botaoPlay.contains(posicaoCliqueX, posicaoCliqueY);
 
-            boolean clicouNoBotao = botaoPlay.contains(posicaoCliqueX, posicaoCliqueY);
-
-            if (clicouNoBotao) {
-                reiniciar = true;
+                if (clicouNoBotao) {
+                    reiniciar = true;
+                }
             }
         }
     }
-}
 
     public void jogoTerminou() {
         terminouJogo = true;
