@@ -1,20 +1,16 @@
 package com.flappybird.telas;
 
-import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.flappybird.acoes.ColisoesAcao;
-import com.flappybird.entidades.Chao;
-import com.flappybird.entidades.Passaro;
 
-public class TelaFundo extends ApplicationAdapter {
-    private SpriteBatch batch;
+public class TelaFundo{
     private Texture imagemFundo;
+    private Texture imagemDia;
+    private Texture imagemNoite;
     private float xFundo, velocidade = 200;
-
+/*
     private TelaMenu telaMenu;
     private TelaGameOver telaGameOver;
     private Passaro passaro;
@@ -22,21 +18,45 @@ public class TelaFundo extends ApplicationAdapter {
     private boolean jogoAcabou = false;
     private ColisoesAcao colisoesAcao;
     private Music musicaFundo;
+    private Pontuacao pont;
+*/
 
+    public TelaFundo() {
+        imagemDia = new Texture(Gdx.files.internal("sprites/background-day.png"));
+        imagemNoite = new Texture(Gdx.files.internal("sprites/background-night.png"));
+
+        imagemFundo = imagemNoite;
+        xFundo = 0;
+    }
+
+    public void atualizar() {
+        xFundo -= velocidade * Gdx.graphics.getDeltaTime();
+        float larguraTela = Gdx.graphics.getWidth();
+
+        if (xFundo <= -larguraTela) {
+            xFundo = 0;
+        }
+    }
+
+   
+    /*
     // cria a tela de fundo e seus adicionais
     @Override
     public void create() {
         this.batch = new SpriteBatch();
-        this.imagemFundo = new Texture(Gdx.files.internal("sprites/background-day.png"));
+        this.imagemDia = new Texture(Gdx.files.internal("sprites/background-day.png"));
+        this.imagemNoite = new Texture(Gdx.files.internal("sprites/background-night.png"));
         this.xFundo = 0;
-        chao = new Chao("sprites/base.png", 0, Gdx.graphics.getWidth(), 400,200);
+
+        chao = new Chao(0, Gdx.graphics.getWidth());
         this.telaMenu = new TelaMenu(batch);
         this.telaGameOver = new TelaGameOver(batch);
         colisoesAcao = new ColisoesAcao();
         this.passaro = null;
-        musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("musica_fundo.mp3"));
+        musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("audio/musica_fundo.mp3"));
         musicaFundo.setLooping(true);
         musicaFundo.play();
+        pont = new Pontuacao();
 
     }
 
@@ -82,16 +102,16 @@ public class TelaFundo extends ApplicationAdapter {
             xFundo = 0;
         }
     }
-
-    private void desenhar() {
+*/
+    public void draw(SpriteBatch batch) {
         float larguraTela = Gdx.graphics.getWidth();
         float alturaTela = Gdx.graphics.getHeight();
 
-        batch.begin();
-
         batch.draw(imagemFundo, xFundo, 0, larguraTela, alturaTela);
         batch.draw(imagemFundo, xFundo + larguraTela, 0, larguraTela, alturaTela);
-        chao.draw(batch);
+        
+        
+        /*chao.draw(batch);
 
         telaMenu.desenhar();
 
@@ -100,23 +120,28 @@ public class TelaFundo extends ApplicationAdapter {
         }
 
         telaGameOver.desenhar();
+        pont.draw(batch);
         batch.end();
+        */
     }
-
+/*
     private void reiniciarJogo() {
         jogoAcabou = false;
         telaGameOver.resetar();
         passaro = null;
         musicaFundo.play();
+        pont.resetar();
     }
-
-    @Override
+*/
     public void dispose() {
-        this.batch.dispose();
+        //this.batch.dispose();
         this.imagemFundo.dispose();
-        this.chao.dispose();
-        this.telaMenu.dispose();
-        this.telaGameOver.dispose();
-        this.musicaFundo.dispose();
+        this.imagemDia.dispose();
+        this.imagemNoite.dispose();
+        //this.chao.dispose();
+        //this.telaMenu.dispose();
+        //this.telaGameOver.dispose();
+        //this.musicaFundo.dispose();
+        //this.pont.dispose();
     }
 }

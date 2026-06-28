@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
-public class TelaGameOver extends ApplicationAdapter{
+public class TelaGameOver{
     private SpriteBatch batch;
     private Texture imagemGameOver;
     private Rectangle botaoPlay;
@@ -23,7 +23,7 @@ public class TelaGameOver extends ApplicationAdapter{
         float larguraTela = Gdx.graphics.getWidth();
         float alturaTela = Gdx.graphics.getHeight();
 
-        somGameOver = Gdx.audio.newSound(Gdx.files.internal("gameover.mp3"));
+        somGameOver = Gdx.audio.newSound(Gdx.files.internal("audio/gameover.mp3"));
 
         float largura = larguraTela * 0.18f;
         float altura = alturaTela * 0.10f;
@@ -33,7 +33,7 @@ public class TelaGameOver extends ApplicationAdapter{
         botaoPlay = new Rectangle(x, y, largura, altura);
     }
 
-    protected void desenhar() {
+    public void desenhar() {
         float larguraTela = Gdx.graphics.getWidth();
         float alturaTela = Gdx.graphics.getHeight();
 
@@ -68,7 +68,7 @@ public class TelaGameOver extends ApplicationAdapter{
         terminouJogo = false;
         reiniciar = false;
     }
-    @Override
+
     public void dispose() {
         batch.dispose();
         imagemGameOver.dispose(); 

@@ -3,27 +3,23 @@ package com.flappybird.entidades;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class Chao {
+public class Chao{
 
     private Entidade chao1;
     private Entidade chao2;
     private float velocidade;
 
-    public Chao(String imagem,
-                float y,
-                float largura,
-                float altura,
-                float velocidade) {
+    public Chao() {
 
-        this.velocidade = velocidade;
+        this.velocidade = 200;
 
         float telaLargura = Gdx.graphics.getWidth();
 
-        chao1 = new Entidade(imagem, 0, y, largura, altura);
-        chao2 = new Entidade(imagem, telaLargura, y, largura, altura);
+        chao1 = new Entidade("sprites/base.png", 0, 0, telaLargura, 400);
+        chao2 = new Entidade("sprites/base.png", telaLargura, 0, telaLargura, 400);
 
-        chao1.definirHitboxColisao(0, 0, largura, 60);
-        chao2.definirHitboxColisao(0, 0, largura, 60);
+        chao1.definirHitboxColisao(0, 0, telaLargura, 60);
+        chao2.definirHitboxColisao(0, 0, telaLargura, 60);
     }
 
     public void atualizar(float deltaTime) {
@@ -70,6 +66,6 @@ public class Chao {
     }
 
     public boolean colidiuCom(Entidade alvo) {
-    return chao1.colidiuCom(alvo) || chao2.colidiuCom(alvo);
-}
+        return chao1.colidiuCom(alvo) || chao2.colidiuCom(alvo);
+    }
 }

@@ -5,7 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class TelaMenu extends ApplicationAdapter {
+public class TelaMenu {
     private SpriteBatch batch;
     private Texture imagemMessage;
     private float deslocamentoY = 0;
@@ -18,7 +18,7 @@ public class TelaMenu extends ApplicationAdapter {
         this.imagemMessage = new Texture(Gdx.files.internal("sprites/message.png"));
     }
 
-    protected void desenhar() {
+    public void desenhar() {
         float larguraTela = Gdx.graphics.getWidth();
         float alturaTela = Gdx.graphics.getHeight();
 
@@ -47,7 +47,6 @@ public class TelaMenu extends ApplicationAdapter {
         return comecouJogo;
     }
 
-    @Override
     public void dispose() {
         batch.dispose();
         imagemMessage.dispose(); 

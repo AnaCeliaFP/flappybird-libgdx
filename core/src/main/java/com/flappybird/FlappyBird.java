@@ -1,0 +1,138 @@
+package com.flappybird;
+
+import java.util.ArrayList;
+import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.flappybird.acoes.ColisoesAcao;
+import com.flappybird.acoes.Pontuacao;
+import com.flappybird.entidades.Chao;
+import com.flappybird.entidades.Entidade;
+import com.flappybird.entidades.Passaro;
+import com.flappybird.telas.TelaFundo;
+import com.flappybird.telas.TelaGameOver;
+import com.flappybird.telas.TelaMenu;
+
+public class FlappyBird extends ApplicationAdapter {
+    private SpriteBatch batch;
+
+    private TelaFundo telaFundo;
+    private TelaMenu telaMenu;
+    private TelaGameOver telaGameOver;
+
+    private ArrayList<Entidade> entidades;
+    private Chao chao;
+
+    private Pontuacao pontuacao;
+    private ColisoesAcao colisoes;
+
+    private Music musicaFundo;
+
+    private boolean jogoAcabou = false;
+
+    @Override
+    public void create() {
+        batch = new SpriteBatch();
+        telaFundo = new TelaFundo();
+        telaMenu = new TelaMenu(batch);
+        telaGameOver = new TelaGameOver(batch);
+        pontuacao = new Pontuacao();
+        colisoes = new ColisoesAcao();
+        chao = new Chao();
+
+        musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("audio/musica_fundo.mp3"));
+        musicaFundo.setLooping(true);
+        musicaFundo.play();
+
+        entidades = new ArrayList<>();
+    }
+
+    public void iniciar(){
+        if (telaMenu.jogoComecou() && !jogoAcabou) {
+            boolean existePassaro = false;
+            for (Entidade entidade : entidades) {
+                if (entidade instanceof Passaro) {
+                    existePassaro = true;
+                    break;
+                }
+            }
+
+            if (!existePassaro) {
+                entidades.add(new Passaro(560, 260));
+            }
+        
+            for (Entidade entidade : entidades) {
+                if (entidade instanceof Passaro) {
+                    ((Passaro) entidade).pular();
+                }
+            }
+            chao.atualizar(Gdx.graphics.getDeltaTime());
+
+            if (colisoes.colidiuComChao(entidades, chao)) {
+                jogoAcabou = true;
+                pontuacao.guardaMelhor();
+                pontuacao.guardaAtual();
+                telaGameOver.jogoTerminou();
+                musicaFundo.stop();
+            }
+        }
+    }
+
+    public void draw(){
+        batch.begin();
+
+        telaFundo.draw(batch);
+        for (Entidade entidade : entidades) {
+            entidade.draw(batch);
+        }
+        telaMenu.desenhar();
+        telaGameOver.desenhar();
+        pontuacao.draw(batch, telaMenu.jogoComecou(), !jogoAcabou);
+        chao.draw(batch);
+
+        batch.end();
+    }
+
+    @Override
+    public void render() {
+        Gdx.gl.glClearColor(1, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        telaFundo.atualizar();
+        iniciar();
+        draw();
+
+        if (jogoAcabou && telaGameOver.deveReiniciar()) {
+            reiniciarJogo();
+        }
+    }
+
+    private void reiniciarJogo() {
+        jogoAcabou = false;
+        telaGameOver.resetar();
+        musicaFundo.play();
+        pontuacao.resetar();
+        for (int i = 0; i < entidades.size(); i++) {
+            if (entidades.get(i) instanceof Passaro) {
+                entidades.remove(i);
+                break;
+            }
+        }
+    }
+
+    @Override
+    public void dispose() {
+        batch.dispose();
+        telaFundo.dispose();
+        telaMenu.dispose();
+        telaGameOver.dispose();
+        pontuacao.dispose();
+        musicaFundo.dispose();
+        chao.dispose();
+        for (Entidade entidade : entidades) {
+            entidade.dispose();
+        }
+    }
+}

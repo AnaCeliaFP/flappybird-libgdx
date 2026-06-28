@@ -12,14 +12,14 @@ public class Passaro extends Entidade {
     
     private Sound somPulo;
 
+    private float distanciaHitboxBase = 33;
+    private float alturaHitbox = 46;
+
     public Passaro(float x, float y) {
         super("sprites/Passaro.png", x, y, 120, 120);
 
-        definirHitboxColisao(
-            23, 33, 65, 46
-        );
-
-        somPulo = Gdx.audio.newSound(Gdx.files.internal("pulo.mp3"));
+        definirHitboxColisao(23, 33, 65, 46);
+        somPulo = Gdx.audio.newSound(Gdx.files.internal("audio/pulo.mp3"));
     }
 
     public void pular() {
@@ -38,6 +38,16 @@ public class Passaro extends Entidade {
         // Não deixa cair fora da tela
         if (getY() < 0) {
             setPosicao(getX(), 0);
+            velocidadeY = 0;
+        }
+
+         // Não deixa subir fora da tela
+        float topoY = distanciaHitboxBase + alturaHitbox;
+        float alturaTela = Gdx.graphics.getHeight();
+        float posicaoMaximaY = alturaTela - topoY;
+
+        if (getY() > posicaoMaximaY) {
+            setPosicao(getX(), posicaoMaximaY);
             velocidadeY = 0;
         }
     }
