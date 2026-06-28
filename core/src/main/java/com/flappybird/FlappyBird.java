@@ -3,6 +3,7 @@ package com.flappybird;
 import java.util.ArrayList;
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -11,13 +12,13 @@ import com.flappybird.acoes.Pontuacao;
 import com.flappybird.entidades.Chao;
 import com.flappybird.entidades.Entidade;
 import com.flappybird.entidades.Passaro;
+import com.flappybird.entidades.Cano;
 import com.flappybird.telas.TelaFundo;
 import com.flappybird.telas.TelaGameOver;
 import com.flappybird.telas.TelaMenu;
 
 public class FlappyBird extends ApplicationAdapter {
     private SpriteBatch batch;
-
     private TelaFundo telaFundo;
     private TelaMenu telaMenu;
     private TelaGameOver telaGameOver;
@@ -25,12 +26,56 @@ public class FlappyBird extends ApplicationAdapter {
     private ArrayList<Entidade> entidades;
     private Chao chao;
 
+    private long ultimoCano;
+
     private Pontuacao pontuacao;
     private ColisoesAcao colisoes;
 
     private Music musicaFundo;
 
     private boolean jogoAcabou = false;
+
+    private void spawnCanos() {
+
+        if (System.nanoTime() - ultimoCano > 2000000000L) {
+
+            float larguraTela = Gdx.graphics.getWidth();
+            float alturaTela = Gdx.graphics.getHeight();
+
+            float espaco = 100;
+
+            float larguraCano = 1100;
+            float alturaCano = 800;
+
+            float ajuste = 110;
+
+            float aberturaMin = 180;
+            float aberturaMax = alturaTela - 180 - espaco;
+
+            float abertura = MathUtils.random(aberturaMin, aberturaMax);
+
+            float x = larguraTela;
+
+            float yCanoBaixo = abertura - alturaCano + ajuste;
+            float yCanoCima = abertura + espaco - ajuste;
+
+            entidades.add(new Cano("sprites/cano-cima.png",
+                    x,
+                    yCanoCima,
+                    larguraCano,
+                    alturaCano,
+                    200));
+
+            entidades.add(new Cano("sprites/cano-baixo.png",
+                    x,
+                    yCanoBaixo,
+                    larguraCano,
+                    alturaCano,
+                    200));
+
+            ultimoCano = System.nanoTime();
+        }
+    }
 
     @Override
     public void create() {
@@ -47,10 +92,11 @@ public class FlappyBird extends ApplicationAdapter {
         musicaFundo.play();
 
         entidades = new ArrayList<>();
+
     }
 
-    //roda as principais funçoes do jgo
-    public void seIniciado(){
+    // roda as principais funçoes do jgo
+    public void seIniciado() {
         if (telaMenu.jogoComecou() && !jogoAcabou) {
             boolean existePassaro = false;
             for (Entidade entidade : entidades) {
@@ -63,15 +109,21 @@ public class FlappyBird extends ApplicationAdapter {
             if (!existePassaro) {
                 entidades.add(new Passaro(560, 260));
             }
-        
+
             for (Entidade entidade : entidades) {
                 if (entidade instanceof Passaro) {
                     ((Passaro) entidade).pular();
                 }
             }
-            chao.atualizar(Gdx.graphics.getDeltaTime());
 
-            if (colisoes.colidiuComChao(entidades, chao)) {
+            chao.atualizar(Gdx.graphics.getDeltaTime());
+            spawnCanos();
+
+            for (Entidade e : entidades) {
+                e.atualizar(Gdx.graphics.getDeltaTime());
+            }
+
+            if (colisoes.colidiuComChao(entidades, chao) || colisoes.colidiuComCano(entidades)) {
                 jogoAcabou = true;
                 pontuacao.guardaMelhor();
                 pontuacao.guardaAtual();
@@ -81,10 +133,11 @@ public class FlappyBird extends ApplicationAdapter {
         }
     }
 
-    public void draw(){
+    public void draw() {
         batch.begin();
 
         telaFundo.draw(batch);
+
         for (Entidade entidade : entidades) {
             entidade.draw(batch);
         }
@@ -108,9 +161,10 @@ public class FlappyBird extends ApplicationAdapter {
         if (jogoAcabou && telaGameOver.deveReiniciar()) {
             reiniciarJogo();
         }
+
     }
 
-    //reinicia os valores apos o gameOver;
+    // reinicia os valores apos o gameOver;
     private void reiniciarJogo() {
         jogoAcabou = false;
         telaGameOver.resetar();
@@ -122,6 +176,15 @@ public class FlappyBird extends ApplicationAdapter {
                 break;
             }
         }
+
+        for (int i = 0; i < entidades.size(); i++) {
+            if (entidades.get(i) instanceof Cano) {
+                entidades.get(i).dispose();
+                entidades.remove(i);
+                i--;
+            }
+        }
+        ultimoCano = System.nanoTime();
     }
 
     @Override

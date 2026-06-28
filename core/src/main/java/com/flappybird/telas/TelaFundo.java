@@ -5,7 +5,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class TelaFundo{
+public class TelaFundo {
     private Texture imagemFundoAtual;
     private Texture imagemFundoProximo;
     private Texture imagemDia;
@@ -23,12 +23,12 @@ public class TelaFundo{
         xFundo = 0;
     }
 
-    //atualiza a imagem de fundo de acordo com a pontuacao
+    // atualiza a imagem de fundo de acordo com a pontuacao
     public void atualizar(int pontuacao) {
         xFundo -= velocidade * Gdx.graphics.getDeltaTime();
         float larguraTela = Gdx.graphics.getWidth();
 
-        if(pontuacao == 0){
+        if (pontuacao == 0) {
             imagemFundoAtual = imagemDia;
             imagemFundoProximo = imagemDia;
         }

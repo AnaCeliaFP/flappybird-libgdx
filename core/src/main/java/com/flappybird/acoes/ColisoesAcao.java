@@ -2,8 +2,8 @@ package com.flappybird.acoes;
 
 import java.util.ArrayList;
 import com.flappybird.entidades.Entidade;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.flappybird.entidades.Chao;
+import com.flappybird.entidades.Cano;
 import com.flappybird.entidades.Passaro;
 
 public class ColisoesAcao {
@@ -17,4 +17,32 @@ public class ColisoesAcao {
         }
         return chao.colidiuCom(passaro);
     }
+
+    public boolean colidiuComCano(ArrayList<Entidade> entidades) {
+
+        Passaro passaro = null;
+
+        for (Entidade entidade : entidades) {
+            if (entidade instanceof Passaro) {
+                passaro = (Passaro) entidade;
+                break;
+            }
+        }
+
+        if (passaro == null) {
+            return false;
+        }
+
+        for (Entidade entidade : entidades) {
+            if (entidade instanceof Cano) {
+                if (passaro.colidiuCom(entidade)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+
 }

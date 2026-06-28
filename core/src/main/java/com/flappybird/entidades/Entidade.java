@@ -5,11 +5,11 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
 public class Entidade {
-    protected Texture imagem; //Guarda a imagem
-    protected Rectangle rectangle; //x, y, largura e altura
+    protected Texture imagem; // Guarda a imagem
+    protected Rectangle rectangle; // x, y, largura e altura
 
-    protected Rectangle colisao; //hitbox de colisão
-    private float offsetX, offsetY; //offset da hitbox de colisão
+    protected Rectangle colisao; // hitbox de colisão
+    private float offsetX, offsetY; // offset da hitbox de colisão
 
     public Entidade(String arquivoImagem, float x, float y, float largura, float altura) {
 
@@ -64,11 +64,11 @@ public class Entidade {
         colisao.x = rectangle.x + this.offsetX;
         colisao.y = rectangle.y + this.offsetY;
     }
-    
+
     public void definirHitboxColisao(float offsetX,
-                            float offsetY,
-                            float largura,
-                            float altura) {
+            float offsetY,
+            float largura,
+            float altura) {
 
         this.offsetX = offsetX;
         this.offsetY = offsetY;
@@ -91,6 +91,9 @@ public class Entidade {
         rectangle.y = y;
 
         atualizarColisao();
+    }
+
+    public void atualizar(float dt) {
     }
 
 }

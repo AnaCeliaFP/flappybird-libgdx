@@ -8,8 +8,8 @@ public class Passaro extends Entidade {
 
     private float velocidadeY = 0;
     private float gravidade = -800f;
-    private float forca_pulo = 400f;
-    
+    private float forca_pulo = 350f;
+
     private Sound somPulo;
 
     private float distanciaHitboxBase = 33;
@@ -41,7 +41,7 @@ public class Passaro extends Entidade {
             velocidadeY = 0;
         }
 
-         // Não deixa subir fora da tela
+        // Não deixa subir fora da tela
         float topoY = distanciaHitboxBase + alturaHitbox;
         float alturaTela = Gdx.graphics.getHeight();
         float posicaoMaximaY = alturaTela - topoY;
