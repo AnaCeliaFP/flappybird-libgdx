@@ -1,12 +1,10 @@
 package com.flappybird.telas;
 
-import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 public class TelaMenu {
-    private SpriteBatch batch;
     private Texture imagemMessage;
     private float deslocamentoY = 0;
     private int direcao = 1;
@@ -14,7 +12,6 @@ public class TelaMenu {
     private boolean comecouJogo = false;
 
     public TelaMenu(SpriteBatch batch) {
-        this.batch = batch;
         this.imagemMessage = new Texture(Gdx.files.internal("sprites/message.png"));
     }
 
@@ -48,7 +45,6 @@ public class TelaMenu {
     }
 
     public void dispose() {
-        batch.dispose();
         imagemMessage.dispose(); 
     }
 }

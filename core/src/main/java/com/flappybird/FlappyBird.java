@@ -1,18 +1,19 @@
 package com.flappybird;
 
 import java.util.ArrayList;
+
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.MathUtils;
 import com.flappybird.acoes.ColisoesAcao;
 import com.flappybird.acoes.Pontuacao;
+import com.flappybird.entidades.Cano;
 import com.flappybird.entidades.Chao;
 import com.flappybird.entidades.Entidade;
 import com.flappybird.entidades.Passaro;
-import com.flappybird.entidades.Cano;
 import com.flappybird.telas.TelaFundo;
 import com.flappybird.telas.TelaGameOver;
 import com.flappybird.telas.TelaMenu;
@@ -24,7 +25,6 @@ public class FlappyBird extends ApplicationAdapter {
     private TelaGameOver telaGameOver;
 
     private ArrayList<Entidade> entidades;
-    private Chao chao;
 
     private long ultimoCano;
 
@@ -85,14 +85,14 @@ public class FlappyBird extends ApplicationAdapter {
         telaGameOver = new TelaGameOver(batch);
         pontuacao = new Pontuacao();
         colisoes = new ColisoesAcao();
-        chao = new Chao();
 
         musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("audio/musica_fundo.mp3"));
         musicaFundo.setLooping(true);
         musicaFundo.play();
 
         entidades = new ArrayList<>();
-
+        entidades.add(new Chao(0, 0));
+        entidades.add(new Chao(Gdx.graphics.getWidth(), 0));
     }
 
     // roda as principais funçoes do jgo
@@ -103,6 +103,9 @@ public class FlappyBird extends ApplicationAdapter {
                 if (entidade instanceof Passaro) {
                     existePassaro = true;
                     break;
+                }
+                if(entidade instanceof Chao){
+                    ((Chao) entidade).atualizar(Gdx.graphics.getDeltaTime());
                 }
             }
 
@@ -116,19 +119,23 @@ public class FlappyBird extends ApplicationAdapter {
                 }
             }
 
-            chao.atualizar(Gdx.graphics.getDeltaTime());
+
             spawnCanos();
 
             for (Entidade e : entidades) {
                 e.atualizar(Gdx.graphics.getDeltaTime());
             }
 
-            if (colisoes.colidiuComChao(entidades, chao) || colisoes.colidiuComCano(entidades)) {
-                jogoAcabou = true;
-                pontuacao.guardaMelhor();
-                pontuacao.guardaAtual();
-                telaGameOver.jogoTerminou();
-                musicaFundo.stop();
+            for (Entidade entidade : entidades) {
+                if (entidade instanceof Chao) {
+                    if (colisoes.colidiuComChao(entidades, entidade) || colisoes.colidiuComCano(entidades)) {
+                        jogoAcabou = true;
+                        pontuacao.guardaMelhor();
+                        pontuacao.guardaAtual();
+                        telaGameOver.jogoTerminou();
+                        musicaFundo.stop();
+                    }
+                }
             }
         }
     }
@@ -139,12 +146,16 @@ public class FlappyBird extends ApplicationAdapter {
         telaFundo.draw(batch);
 
         for (Entidade entidade : entidades) {
+            if(entidade instanceof Passaro || entidade instanceof Cano)
+            entidade.draw(batch);
+        }
+        for (Entidade entidade : entidades) {
+            if(entidade instanceof Chao)
             entidade.draw(batch);
         }
         telaMenu.draw(batch);
         telaGameOver.draw(batch);
         pontuacao.draw(batch, telaMenu.jogoComecou(), !jogoAcabou);
-        chao.draw(batch);
 
         batch.end();
     }
@@ -195,7 +206,6 @@ public class FlappyBird extends ApplicationAdapter {
         telaGameOver.dispose();
         pontuacao.dispose();
         musicaFundo.dispose();
-        chao.dispose();
         for (Entidade entidade : entidades) {
             entidade.dispose();
         }

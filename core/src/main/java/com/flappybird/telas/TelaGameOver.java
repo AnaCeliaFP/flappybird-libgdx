@@ -1,6 +1,5 @@
 package com.flappybird.telas;
 
-import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Texture;
@@ -8,7 +7,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
 public class TelaGameOver{
-    private SpriteBatch batch;
     private Texture imagemGameOver;
     private Rectangle botaoPlay;
     private boolean reiniciar = false;
@@ -17,7 +15,6 @@ public class TelaGameOver{
     private Sound somGameOver;
 
     public TelaGameOver(SpriteBatch batch) {
-        this.batch = batch;
         this.imagemGameOver = new Texture(Gdx.files.internal("sprites/gameover.png"));
         
         float larguraTela = Gdx.graphics.getWidth();
@@ -69,7 +66,6 @@ public class TelaGameOver{
     }
 
     public void dispose() {
-        batch.dispose();
         imagemGameOver.dispose(); 
         somGameOver.dispose();
     }

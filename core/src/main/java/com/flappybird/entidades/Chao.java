@@ -1,71 +1,25 @@
 package com.flappybird.entidades;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-public class Chao{
-
-    private Entidade chao1;
-    private Entidade chao2;
+public class Chao extends Entidade{
     private float velocidade;
 
-    public Chao() {
-
+    public Chao(float x, float y) {
+        super("sprites/base.png", x, y, Gdx.graphics.getWidth(), 500);
+        definirHitboxColisao(0, 0, Gdx.graphics.getWidth(), 60);
         this.velocidade = 200;
-
-        float telaLargura = Gdx.graphics.getWidth();
-
-        chao1 = new Entidade("sprites/base.png", 0, 0, telaLargura, 400);
-        chao2 = new Entidade("sprites/base.png", telaLargura, 0, telaLargura, 400);
-
-        chao1.definirHitboxColisao(0, 0, telaLargura, 60);
-        chao2.definirHitboxColisao(0, 0, telaLargura, 60);
     }
 
     public void atualizar(float deltaTime) {
-
         float movimento = velocidade * deltaTime;
 
-        chao1.mover(-movimento, 0);
-        chao2.mover(-movimento, 0);
+        mover(-movimento, 0);
 
-        float larguraTela = Gdx.graphics.getWidth();
-
-        if (chao1.getX() <= -larguraTela) {
-            chao1.setPosicao(
-                chao2.getX() + larguraTela,
-                chao1.getY()
-            );
+        float larguraTela = getLargura();
+        
+        if (getX() <= -larguraTela) {
+            setPosicao(getX() + larguraTela * 2, getY());
         }
-
-        if (chao2.getX() <= -larguraTela) {
-            chao2.setPosicao(
-                chao1.getX() + larguraTela,
-                chao2.getY()
-            );
-        }
-
-    }
-
-    public void draw(SpriteBatch batch) {
-        chao1.draw(batch);
-        chao2.draw(batch);
-    }
-
-    public void dispose() {
-        chao1.dispose();
-        chao2.dispose();
-    }
-
-    public Entidade getChao1() {
-        return chao1;
-    }
-
-    public Entidade getChao2() {
-        return chao2;
-    }
-
-    public boolean colidiuCom(Entidade alvo) {
-        return chao1.colidiuCom(alvo) || chao2.colidiuCom(alvo);
     }
 }

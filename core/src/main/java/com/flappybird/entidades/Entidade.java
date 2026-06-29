@@ -4,9 +4,10 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 
-public class Entidade {
-    protected Texture imagem; // Guarda a imagem
-    protected Rectangle rectangle; // x, y, largura e altura
+
+public abstract class Entidade {
+    protected Texture imagem; //Guarda a imagem
+    protected Rectangle rectangle; //x, y, largura e altura
 
     protected Rectangle colisao; // hitbox de colisão
     private float offsetX, offsetY; // offset da hitbox de colisão
