@@ -28,10 +28,6 @@ public class TelaFundo {
         xFundo -= velocidade * Gdx.graphics.getDeltaTime();
         float larguraTela = Gdx.graphics.getWidth();
 
-        if (pontuacao == 0) {
-            imagemFundoAtual = imagemDia;
-            imagemFundoProximo = imagemDia;
-        }
         if (pontuacao >= ultimaTroca + 10) {
             if (dia) {
                 imagemFundoProximo = imagemNoite;
@@ -54,6 +50,14 @@ public class TelaFundo {
 
         batch.draw(imagemFundoAtual, xFundo, 0, larguraTela, alturaTela);
         batch.draw(imagemFundoProximo, xFundo + larguraTela, 0, larguraTela, alturaTela);
+    }
+
+    public void resetar() {
+        imagemFundoAtual = imagemDia;
+        imagemFundoProximo = imagemDia;
+        xFundo = 0;
+        dia = true;
+        ultimaTroca = 0;
     }
 
     public void dispose() {

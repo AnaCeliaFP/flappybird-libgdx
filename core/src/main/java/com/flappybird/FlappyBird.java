@@ -5,6 +5,7 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.flappybird.acoes.ColisoesAcao;
@@ -32,12 +33,20 @@ public class FlappyBird extends ApplicationAdapter {
     private ColisoesAcao colisoes;
 
     private Music musicaFundo;
+    private Sound somPontuacao;
+    private Sound somColisao;
 
     private boolean jogoAcabou = false;
 
+    float velocidadeCanos = 250;
+
     private void spawnCanos() {
 
-        if (System.nanoTime() - ultimoCano > 2000000000L) {
+        float distanciaEntreCanos = 400f;
+
+        long tempoEntreCanos = (long) ((distanciaEntreCanos / velocidadeCanos) * 1000000000L);
+
+        if (System.nanoTime() - ultimoCano > tempoEntreCanos) {
 
             float larguraTela = Gdx.graphics.getWidth();
             float alturaTela = Gdx.graphics.getHeight();
@@ -64,14 +73,16 @@ public class FlappyBird extends ApplicationAdapter {
                     yCanoCima,
                     larguraCano,
                     alturaCano,
-                    200));
+                    velocidadeCanos,
+                    false));
 
             entidades.add(new Cano("sprites/cano-baixo.png",
                     x,
                     yCanoBaixo,
                     larguraCano,
                     alturaCano,
-                    200));
+                    velocidadeCanos,
+                    true));
 
             ultimoCano = System.nanoTime();
         }
@@ -90,6 +101,9 @@ public class FlappyBird extends ApplicationAdapter {
         musicaFundo = Gdx.audio.newMusic(Gdx.files.internal("audio/musica_fundo.mp3"));
         musicaFundo.setLooping(true);
         musicaFundo.play();
+
+        somPontuacao = Gdx.audio.newSound(Gdx.files.internal("audio/audio_point.mp3"));
+        somColisao = Gdx.audio.newSound(Gdx.files.internal("audio/somColisao.mp3"));
 
         entidades = new ArrayList<>();
 
@@ -123,12 +137,53 @@ public class FlappyBird extends ApplicationAdapter {
                 e.atualizar(Gdx.graphics.getDeltaTime());
             }
 
+            Passaro passaro = null;
+
+            for (Entidade e : entidades) {
+                if (e instanceof Passaro) {
+                    passaro = (Passaro) e;
+                    break;
+                }
+            }
+
+            for (Entidade e : entidades) {
+                if (e instanceof Cano) {
+                    Cano c = (Cano) e;
+
+                    if (c.isCanoDeBaixo() && !c.foiPontuado()) {
+
+                        if (!c.foiPontuado() && passaro != null && c.getX() + (c.getLargura() / 2) < passaro.getX()) {
+
+                            pontuacao.adicionarPonto();
+                            c.setPontuado(true);
+                            somPontuacao.play();
+
+                        }
+                    }
+                }
+            }
+
+            int fase = pontuacao.getPontos() / 10;
+
+            if (fase % 2 == 0) {
+                velocidadeCanos = 250;
+            } else {
+                velocidadeCanos = 400;
+            }
+
+            for (Entidade e : entidades) {
+                if (e instanceof Cano) {
+                    ((Cano) e).setVelocidade(velocidadeCanos);
+                }
+            }
+
             if (colisoes.colidiuComChao(entidades, chao) || colisoes.colidiuComCano(entidades)) {
                 jogoAcabou = true;
                 pontuacao.guardaMelhor();
                 pontuacao.guardaAtual();
                 telaGameOver.jogoTerminou();
                 musicaFundo.stop();
+                somColisao.play();
             }
         }
     }
@@ -154,8 +209,8 @@ public class FlappyBird extends ApplicationAdapter {
         Gdx.gl.glClearColor(1, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        telaFundo.atualizar(pontuacao.getPontos());
         seIniciado();
+        telaFundo.atualizar(pontuacao.getPontos());
         draw();
 
         if (jogoAcabou && telaGameOver.deveReiniciar()) {
@@ -168,6 +223,7 @@ public class FlappyBird extends ApplicationAdapter {
     private void reiniciarJogo() {
         jogoAcabou = false;
         telaGameOver.resetar();
+        telaFundo.resetar();
         musicaFundo.play();
         pontuacao.resetar();
         for (int i = 0; i < entidades.size(); i++) {
@@ -195,6 +251,8 @@ public class FlappyBird extends ApplicationAdapter {
         telaGameOver.dispose();
         pontuacao.dispose();
         musicaFundo.dispose();
+        somPontuacao.dispose();
+        somColisao.dispose();
         chao.dispose();
         for (Entidade entidade : entidades) {
             entidade.dispose();

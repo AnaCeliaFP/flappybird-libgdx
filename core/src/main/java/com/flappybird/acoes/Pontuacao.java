@@ -40,35 +40,39 @@ public class Pontuacao {
         pontos = 0;
     }
 
-    //armazena o melhor valor feito pelo jogador
-    public void guardaMelhor(){
-        if(primeiroJogo){
+    // armazena o melhor valor feito pelo jogador
+    public void guardaMelhor() {
+        if (primeiroJogo) {
             maiorPontuacao = pontos;
             primeiroJogo = false;
         }
-        if(pontos >= maiorPontuacao){
+        if (pontos >= maiorPontuacao) {
             maiorPontuacao = pontos;
         }
     }
 
-    //guarda o valor feito da partida atual para imprimir depois
-    public void guardaAtual(){
+    // guarda o valor feito da partida atual para imprimir depois
+    public void guardaAtual() {
         pontoAtual = pontos;
     }
 
     public void draw(SpriteBatch batch, boolean comecou, boolean acabou) {
         if (comecou && acabou) {
-            desenharNumero(batch, pontos,(Gdx.graphics.getWidth() - Integer.toString(pontos).length() * 25) / 2, Gdx.graphics.getHeight() - 120);
+            desenharNumero(batch, pontos, (Gdx.graphics.getWidth() - Integer.toString(pontos).length() * 25) / 2,
+                    Gdx.graphics.getHeight() - 120);
         }
 
         if (!acabou) {
-            desenharNumero(batch, pontoAtual, Gdx.graphics.getWidth() - Integer.toString(pontoAtual).length() * 25 - 440, Gdx.graphics.getHeight() / 2 + 30);
-            desenharNumero(batch, maiorPontuacao, Gdx.graphics.getWidth() - Integer.toString(maiorPontuacao).length() * 25 - 440, Gdx.graphics.getHeight() / 2 - 85);
+            desenharNumero(batch, pontoAtual, Gdx.graphics.getWidth() - Integer.toString(pontoAtual).length() * 25 - 440,
+                    Gdx.graphics.getHeight() / 2 + 30);
+            desenharNumero(batch, maiorPontuacao,
+                    Gdx.graphics.getWidth() - Integer.toString(maiorPontuacao).length() * 25 - 440,
+                    Gdx.graphics.getHeight() / 2 - 85);
             desenharMedalha(batch);
         }
     }
 
-    //desenha as imagens de cada numero
+    // desenha as imagens de cada numero
     private void desenharNumero(SpriteBatch batch, int valor, float x, float y) {
         String[] texto = Integer.toString(valor).split("");
         float larguraNumero = 25;
@@ -79,22 +83,22 @@ public class Pontuacao {
         }
     }
 
-    //desenha as medalhas
-    private void desenharMedalha(SpriteBatch batch){
+    // desenha as medalhas
+    private void desenharMedalha(SpriteBatch batch) {
         float larguraTela = Gdx.graphics.getWidth();
         float alturaTela = Gdx.graphics.getHeight();
 
-        if(pontoAtual >= 50){
+        if (pontoAtual >= 50) {
             batch.draw(medalhaOuro, 0, 0, larguraTela, alturaTela);
-        } else if(pontoAtual >= 30){
+        } else if (pontoAtual >= 30) {
             batch.draw(medalhaPrata, 0, 0, larguraTela, alturaTela);
-        } else if(pontoAtual >= 15){
+        } else if (pontoAtual >= 15) {
             batch.draw(medalhaBronze, 0, 0, larguraTela, alturaTela);
         }
     }
 
     public void dispose() {
-        for(Texture numero : numeros) {
+        for (Texture numero : numeros) {
             numero.dispose();
         }
     }
