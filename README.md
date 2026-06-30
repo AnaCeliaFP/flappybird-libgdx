@@ -1,5 +1,15 @@
 # flappybird
 
+Este trabalho foi desenvolvido como o 2º Trabalho Prático da disciplina de
+Linguagem de Programação II, do 3º ano do curso técnico em Informática do Centro
+Federal de Educação Tecnológica de Minas Gerais (CEFET-MG), Campus Contagem,
+lecionado pelo professor Alisson Rodrigo dos Santos. A atividade tem como tema o
+desenvolvimento de um jogo digital 2D, Flappy Bird, utilizando a biblioteca LibGDX,
+explorando conceitos fundamentais de Programação Orientada a Objetos (POO) e
+organização modular de software. Acesse o relatório completo: [Relatório Flappy Bird.pdf](https://github.com/user-attachments/files/29486575/Relatorio.Flappy.Bird.pdf)
+
+
+
 A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
 
 This project was generated with a template including simple application launchers and an `ApplicationAdapter` extension that draws libGDX logo.
