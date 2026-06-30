@@ -6,9 +6,10 @@ Federal de Educação Tecnológica de Minas Gerais (CEFET-MG), Campus Contagem,
 lecionado pelo professor Alisson Rodrigo dos Santos. A atividade tem como tema o
 desenvolvimento de um jogo digital 2D, Flappy Bird, utilizando a biblioteca LibGDX,
 explorando conceitos fundamentais de Programação Orientada a Objetos (POO) e
-organização modular de software. Acesse o relatório completo: [Relatório Flappy Bird.pdf](https://github.com/user-attachments/files/29486575/Relatorio.Flappy.Bird.pdf)
+organização modular de software. Acesse o relatório completo: [Relatório Flappy Bird.pdf](https://github.com/user-attachments/files/29486743/Relatorio.Flappy.Bird.pdf)
 
 
+Informações sobre o LibGDX:
 
 A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
 
